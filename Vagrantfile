@@ -5,7 +5,7 @@
 #
 #   vagrant up            # first run installs the desktop; takes a while
 #   vagrant reload        # reboot once after first provision
-#   RDP to <host-LAN-IP>:3389 # user: vagrant / pass: vagrant (change it!)
+#   RDP to 127.0.0.1:3389  # user: vagrant / pass: vagrant (change it!)
 #
 # Canonical no longer publishes official Vagrant boxes for 24.04, so this
 # starts from the bento server box and installs the Ubuntu desktop on top.
@@ -14,7 +14,10 @@ VM_NAME   = "developer-local"
 VM_MEMORY = 8192   # MB
 VM_CPUS   = 4
 RDP_PORT  = 3389   # host port; auto-corrects if already taken
-ALLOW_REMOTE = true # false restricts RDP to this host
+
+local_config = File.join(__dir__, "Vagrantfile.local")
+load local_config if File.file?(local_config)
+ALLOW_REMOTE = false unless defined?(ALLOW_REMOTE)
 
 INSTALL_DEV_TOOLS      = true  # git, Docker + compose (for Laravel Sail), VS Code
 INSTALL_GITHUB_DESKTOP = true  # community Linux build (shiftkey/desktop)
@@ -51,7 +54,7 @@ Vagrant.configure("2") do |config|
     end
   end
 
-  # RDP binds to all host interfaces unless remote access is disabled.
+  # RDP binds to localhost unless remote access is enabled.
   config.vm.network "forwarded_port",
     guest: 3389, host: RDP_PORT,
     host_ip: ALLOW_REMOTE ? "0.0.0.0" : "127.0.0.1",
