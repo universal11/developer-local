@@ -17,7 +17,6 @@ RDP_PORT  = 3389   # host port; auto-corrects if already taken
 load File.join(__dir__, "Vagrantfile.local.example")
 local_config = File.join(__dir__, "Vagrantfile.local")
 load local_config if File.file?(local_config)
-ALLOW_REMOTE = false unless defined?(ALLOW_REMOTE)
 
 INSTALL_DEV_TOOLS      = true  # git, Docker + compose (for Laravel Sail), VS Code
 INSTALL_GITHUB_DESKTOP = true  # community Linux build (shiftkey/desktop)
