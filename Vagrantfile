@@ -168,7 +168,7 @@ EOF
     SHELL
   end
 
-  after_script = File.join(__dir__, "after.sh")
+  after_script = File.join(__dir__, "after_install.sh")
   if File.file?(after_script)
     config.vm.provision "shell", path: after_script
   end
