@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+
+echo "--- After Install ---"
 
 # Add custom post-install commands here.
