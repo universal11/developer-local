@@ -1,9 +1,11 @@
 # developer-local
 A local development environment
 
-Copy `Vagrantfile.local.example` to `Vagrantfile.local` to configure local
-settings. This file is ignored by Git and loaded as Ruby code, so only use
-trusted content. It is also accessible inside the VM through `/vagrant`.
+`Vagrantfile.local.example` is loaded by default. Copy it to
+`Vagrantfile.local` to configure local settings; when present, that file is
+loaded instead of the example. Both files are loaded as Ruby code, so only use
+trusted content. `Vagrantfile.local` is ignored by Git and is also accessible
+inside the VM through `/vagrant`.
 
 Set `ALLOW_REMOTE = true` in `Vagrantfile.local` to expose RDP on all host
 interfaces. The default, `false`, allows connections only from the host via
