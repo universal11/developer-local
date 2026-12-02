@@ -14,6 +14,7 @@ VM_NAME   = "developer-local"
 VM_MEMORY = 8192   # MB
 VM_CPUS   = 4
 RDP_PORT  = 3389   # host port; auto-corrects if already taken
+ALLOW_REMOTE = true # false restricts RDP to this host
 
 INSTALL_DEV_TOOLS      = true  # git, Docker + compose (for Laravel Sail), VS Code
 INSTALL_GITHUB_DESKTOP = true  # community Linux build (shiftkey/desktop)
@@ -50,10 +51,10 @@ Vagrant.configure("2") do |config|
     end
   end
 
-  # RDP, reachable from any machine on your LAN via this host's IP.
-  # Add host_ip: "127.0.0.1" to restrict it to this host only.
+  # RDP binds to all host interfaces unless remote access is disabled.
   config.vm.network "forwarded_port",
     guest: 3389, host: RDP_PORT,
+    host_ip: ALLOW_REMOTE ? "0.0.0.0" : "127.0.0.1",
     auto_correct: true, id: "rdp"
 
   # Default project share. For Sail, keep code inside the VM's own disk
@@ -174,7 +175,7 @@ EOF
 
     First boot? Run `vagrant reload` once so the graphical target starts.
 
-    RDP: <host-LAN-IP>:#{RDP_PORT} (check `vagrant port` if it auto-corrected)
+    RDP: #{ALLOW_REMOTE ? "<host-LAN-IP>" : "127.0.0.1"}:#{RDP_PORT} (check `vagrant port` if it auto-corrected)
     Login: vagrant / vagrant  -- change with `vagrant ssh -c passwd`
   MSG
 end
