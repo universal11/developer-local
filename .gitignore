@@ -1,0 +1,15 @@
+# Vagrant machine state (VM IDs, SSH keys, provider data)
+.vagrant/
+
+# Console logs some boxes write next to the Vagrantfile
+*-console.log
+*.log
+
+# Packaged boxes from `vagrant package`
+*.box
+
+# Local overrides and secrets (e.g. a .env holding GH_PAT)
+.env
+.env.*
+!.env.example
+Vagrantfile.local
