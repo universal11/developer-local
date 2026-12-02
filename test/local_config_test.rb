@@ -20,11 +20,14 @@ class LocalConfigTest < Minitest::Test
     assert_equal "true", loaded_allow_remote
   end
 
-  def test_local_config_takes_precedence_over_example
-    File.write(File.join(@directory, "Vagrantfile.local.example"), "ALLOW_REMOTE = true\n")
+  def test_local_config_overrides_example_and_retains_other_defaults
+    File.write(
+      File.join(@directory, "Vagrantfile.local.example"),
+      "ALLOW_REMOTE = true\nEXAMPLE_DEFAULT = 'retained'\n"
+    )
     File.write(File.join(@directory, "Vagrantfile.local"), "ALLOW_REMOTE = false\n")
 
-    assert_equal "false", loaded_allow_remote
+    assert_equal "false retained", loaded_allow_remote
   end
 
   private
@@ -36,7 +39,7 @@ class LocalConfigTest < Minitest::Test
         end
       end
       load ARGV.fetch(0)
-      puts ALLOW_REMOTE
+      puts [ALLOW_REMOTE, (EXAMPLE_DEFAULT if defined?(EXAMPLE_DEFAULT))].compact.join(" ")
     RUBY
     output, error, status = Open3.capture3(
       RbConfig.ruby, "-e", script, File.join(@directory, "Vagrantfile")

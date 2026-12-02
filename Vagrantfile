@@ -15,9 +15,9 @@ VM_MEMORY = 8192   # MB
 VM_CPUS   = 4
 RDP_PORT  = 3389   # host port; auto-corrects if already taken
 
+load File.join(__dir__, "Vagrantfile.local.example")
 local_config = File.join(__dir__, "Vagrantfile.local")
-local_config = File.join(__dir__, "Vagrantfile.local.example") unless File.file?(local_config)
-load local_config
+load local_config if File.file?(local_config)
 ALLOW_REMOTE = false unless defined?(ALLOW_REMOTE)
 
 INSTALL_DEV_TOOLS      = true  # git, Docker + compose (for Laravel Sail), VS Code
