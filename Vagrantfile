@@ -10,10 +10,6 @@
 # Canonical no longer publishes official Vagrant boxes for 24.04, so this
 # starts from the bento server box and installs the Ubuntu desktop on top.
 
-VM_MEMORY = 8192   # MB
-VM_CPUS   = 4
-RDP_PORT  = 3389   # host port; auto-corrects if already taken
-
 load File.join(__dir__, "Vagrantfile.local.example")
 local_config = File.join(__dir__, "Vagrantfile.local")
 load local_config if File.file?(local_config)
