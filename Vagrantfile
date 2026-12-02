@@ -168,6 +168,49 @@ EOF
     SHELL
   end
 
+  flux_username = FLUXUI_USERNAME
+  flux_password = FLUXUI_PASSWORD
+  unless flux_username.nil? && flux_password.nil?
+    unless [flux_username, flux_password].all? { |value| value.is_a?(String) && !value.empty? }
+      abort "Set both FLUXUI_USERNAME and FLUXUI_PASSWORD to non-empty strings in Vagrantfile.local."
+    end
+
+    config.vm.provision "fluxui-auth", type: "shell", privileged: false, sensitive: true,
+      env: { "FLUXUI_USERNAME" => flux_username, "FLUXUI_PASSWORD" => flux_password },
+      inline: <<-SHELL
+        set -eu
+        python3 - <<'PYTHON'
+import json
+import os
+from pathlib import Path
+import tempfile
+
+directory = Path.home() / "fluxui"
+directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+auth_file = directory / "auth.json"
+if auth_file.exists():
+    with auth_file.open(encoding="utf-8") as existing:
+        auth = json.load(existing)
+else:
+    auth = {}
+auth.setdefault("http-basic", {})["composer.fluxui.dev"] = {
+    "username": os.environ["FLUXUI_USERNAME"],
+    "password": os.environ["FLUXUI_PASSWORD"],
+}
+temporary = None
+try:
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory, delete=False) as output:
+        temporary = output.name
+        json.dump(auth, output, indent=4)
+        output.write("\\n")
+    os.replace(temporary, auth_file)
+finally:
+    if temporary and os.path.exists(temporary):
+        os.unlink(temporary)
+PYTHON
+      SHELL
+  end
+
   after_script = File.join(__dir__, "after_install.sh")
   if File.file?(after_script)
     config.vm.provision "shell", path: after_script
