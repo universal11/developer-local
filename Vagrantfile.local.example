@@ -1,1 +1,2 @@
+VM_NAME = "developer-local"
 ALLOW_REMOTE = false
