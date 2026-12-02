@@ -13,3 +13,8 @@ Set `ALLOW_REMOTE = true` in `Vagrantfile.local` to expose RDP on all host
 interfaces. The default, `false`, allows connections only from the host via
 `127.0.0.1`. Run `vagrant reload` after changing it. Change the default
 `vagrant` password before allowing remote connections.
+
+To run custom setup after the built-in provisioners, create an `after.sh`
+file next to the Vagrantfile. Vagrant runs it as root inside the VM whenever
+provisioning runs (including `vagrant provision`); it is skipped if absent.
+Only use trusted scripts, and keep secrets out of the shared project folder.

@@ -168,6 +168,11 @@ EOF
     SHELL
   end
 
+  after_script = File.join(__dir__, "after.sh")
+  if File.file?(after_script)
+    config.vm.provision "shell", path: after_script
+  end
+
   config.vm.post_up_message = <<-MSG
     Ubuntu 24.04 Desktop dev VM is up.
 
