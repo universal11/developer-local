@@ -10,7 +10,7 @@
 # Canonical no longer publishes official Vagrant boxes for 24.04, so this
 # starts from the bento server box and installs the Ubuntu desktop on top.
 
-VM_NAME   = "ubuntu-24lts-local"
+VM_NAME   = "developer-local"
 VM_MEMORY = 8192   # MB
 VM_CPUS   = 4
 RDP_PORT  = 3389   # host port; auto-corrects if already taken
