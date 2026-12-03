@@ -14,6 +14,13 @@ interfaces. The default, `false`, allows connections only from the host via
 `127.0.0.1`. Run `vagrant reload` after changing it. Change the default
 `vagrant` password before allowing remote connections.
 
+Provisioning replaces Bento's headless VirtualBox Guest Additions with Ubuntu's
+guest utilities and X11 integration. The VirtualBox shared clipboard is set to
+bidirectional for the VM console; run `vagrant reload` after provisioning so
+the updated guest components and desktop start. Clipboard sharing in an RDP
+session uses RDP clipboard redirection instead, which must be enabled in the
+RDP client.
+
 To run custom setup after the built-in provisioners, edit `after_install.sh`
 next to the Vagrantfile. Vagrant runs it as root inside the VM whenever
 provisioning runs (including `vagrant provision`). Only use trusted commands,

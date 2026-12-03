@@ -82,6 +82,16 @@ Vagrant.configure("2") do |config|
     apt-get -y upgrade
     apt-get install -y ubuntu-desktop-minimal xrdp
 
+    # Bento's VirtualBox box installs the Oracle additions without X11 support.
+    # Remove that installation before installing Ubuntu's guest packages.
+    for uninstaller in /opt/VBoxGuestAdditions-*/uninstall.sh; do
+      if [ -f "$uninstaller" ]; then
+        "$uninstaller"
+      fi
+    done
+    apt-get install -y virtualbox-guest-utils virtualbox-guest-x11
+    systemctl enable --now virtualbox-guest-utils
+
     # Boot into the graphical target
     systemctl set-default graphical.target
 
