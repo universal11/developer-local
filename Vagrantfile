@@ -156,6 +156,19 @@ EOF
       mkdir -p /home/vagrant/code
       chown vagrant:vagrant /home/vagrant/code
     SHELL
+
+    config.vm.provision "laravel-installer", type: "shell", privileged: false, inline: <<-'SHELL'
+      set -euo pipefail
+
+      composer global require --no-interaction laravel/installer
+      composer_bin=$(composer global config bin-dir --absolute)
+      printf -v path_line 'export PATH=%q:"$PATH"' "$composer_bin"
+      for startup_file in "$HOME/.profile" "$HOME/.bashrc"; do
+        if [ ! -f "$startup_file" ] || ! grep -Fxq -- "$path_line" "$startup_file"; then
+          printf '\n%s\n' "$path_line" >> "$startup_file"
+        fi
+      done
+    SHELL
   end
 
   if INSTALL_GITHUB_DESKTOP

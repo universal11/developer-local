@@ -24,7 +24,9 @@ session uses RDP clipboard redirection instead, which must be enabled in the
 RDP client.
 
 When developer tools are enabled, provisioning installs PHP 8.3 CLI and
-Composer system-wide (`php8.3` and `composer` commands).
+Composer system-wide (`php8.3` and `composer` commands), plus the Laravel
+installer for the `vagrant` user. Start a new shell after provisioning to use
+the `laravel` command.
 
 To run custom setup after the built-in provisioners, edit `after_install.sh`
 next to the Vagrantfile. Vagrant runs it as root inside the VM whenever
