@@ -4,7 +4,9 @@ A local development environment
 `Vagrantfile.local.example` is loaded first to provide defaults. Configure
 local settings in `Vagrantfile.local`; when present, it is loaded afterward
 and can override those defaults, including `VM_MEMORY`, `VM_CPUS`, and
-`RDP_PORT`. Both files are loaded as Ruby code, so only use trusted content.
+`RDP_PORT`. Uncomment and customize `VM_DIR` in `Vagrantfile.local.example`
+to choose a VirtualBox machine folder. Both files are loaded as Ruby code, so
+only use trusted content.
 `Vagrantfile.local` is ignored by Git and is also accessible inside the VM
 through `/vagrant`. Ruby may warn when a local setting redefines a constant
 from the example.
@@ -20,6 +22,9 @@ bidirectional for the VM console; run `vagrant reload` after provisioning so
 the updated guest components and desktop start. Clipboard sharing in an RDP
 session uses RDP clipboard redirection instead, which must be enabled in the
 RDP client.
+
+When developer tools are enabled, provisioning installs PHP 8.3 CLI and
+Composer system-wide (`php8.3` and `composer` commands).
 
 To run custom setup after the built-in provisioners, edit `after_install.sh`
 next to the Vagrantfile. Vagrant runs it as root inside the VM whenever

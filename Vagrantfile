@@ -17,11 +17,6 @@ load local_config if File.file?(local_config)
 INSTALL_DEV_TOOLS      = true  # git, Docker + compose (for Laravel Sail), VS Code
 INSTALL_GITHUB_DESKTOP = true  # community Linux build (shiftkey/desktop)
 
-# Optional: folder where VirtualBox creates this VM's files (e.g. an external
-# SSD). Only used when the VM is first created. Leave commented out, or set to
-# nil or "", to use VirtualBox's default machine folder.
-# VM_DIR = "/media/#{ENV['USER']}/T7/VirtualBox VMs"
-
 Vagrant.configure("2") do |config|
   config.vm.box      = "bento/ubuntu-24.04"
   config.vm.hostname = VM_NAME
@@ -143,7 +138,7 @@ EOF
       export DEBIAN_FRONTEND=noninteractive
 
       apt-get install -y git curl wget gpg unzip build-essential \
-        ca-certificates apt-transport-https
+        ca-certificates apt-transport-https php8.3-cli composer
 
       # Docker + compose v2 (Laravel Sail uses `docker compose`)
       apt-get install -y docker.io docker-compose-v2

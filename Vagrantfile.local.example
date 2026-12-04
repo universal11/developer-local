@@ -3,3 +3,7 @@ VM_MEMORY = 8192   # MB
 VM_CPUS = 4
 RDP_PORT = 3389   # host port; auto-corrects if already taken
 ALLOW_REMOTE = false
+
+# Optional: folder where VirtualBox creates this VM's files (e.g. an external
+# SSD). Only used when the VM is first created. Uncomment and customize to use.
+# VM_DIR = "/media/#{ENV['USER']}/T7/VirtualBox VMs"
