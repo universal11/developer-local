@@ -14,7 +14,7 @@ load File.join(__dir__, "Vagrantfile.local.example")
 local_config = File.join(__dir__, "Vagrantfile.local")
 load local_config if File.file?(local_config)
 
-INSTALL_DEV_TOOLS      = true  # git, Docker + compose (for Laravel Sail), VS Code
+INSTALL_DEV_TOOLS      = true  # git, PHP, Node.js, Docker + compose, VS Code
 INSTALL_GITHUB_DESKTOP = true  # community Linux build (shiftkey/desktop)
 
 Vagrant.configure("2") do |config|
@@ -138,7 +138,11 @@ EOF
       export DEBIAN_FRONTEND=noninteractive
 
       apt-get install -y git curl wget gpg unzip build-essential \
-        ca-certificates apt-transport-https php8.3-cli composer
+        ca-certificates apt-transport-https php8.3-cli composer nodejs npm
+
+      # Use Ubuntu's Node.js and npm to bootstrap n, then install the latest LTS.
+      npm_config_prefix=/usr/local npm install -g n
+      N_PREFIX=/usr/local /usr/local/bin/n lts
 
       # Docker + compose v2 (Laravel Sail uses `docker compose`)
       apt-get install -y docker.io docker-compose-v2

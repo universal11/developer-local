@@ -28,6 +28,10 @@ Composer system-wide (`php8.3` and `composer` commands), plus the Laravel
 installer for the `vagrant` user. Start a new shell after provisioning to use
 the `laravel` command.
 
+Provisioning also installs `n` and uses it to install the latest Node.js LTS
+system-wide under `/usr/local`. Run `sudo n lts` to update it later, or
+reprovision to select the latest LTS again.
+
 To run custom setup after the built-in provisioners, edit `after_install.sh`
 next to the Vagrantfile. Vagrant runs it as root inside the VM whenever
 provisioning runs (including `vagrant provision`). Only use trusted commands,
