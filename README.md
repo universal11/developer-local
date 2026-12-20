@@ -23,6 +23,12 @@ the updated guest components and desktop start. Clipboard sharing in an RDP
 session uses RDP clipboard redirection instead, which must be enabled in the
 RDP client.
 
+Multiple monitors: the VM is configured with up to 4 virtual monitors for the
+VirtualBox window (View > Virtual Screen N, or enable multi-monitor in the
+guest's display settings). For RDP, enable multi-monitor in your client, e.g.
+`mstsc /multimon`, `xfreerdp /multimon /monitors:0,1`, or "Use all my monitors"
+in Windows App/Remmina. Run `vagrant reload` to apply.
+
 When developer tools are enabled, provisioning installs PHP 8.3 CLI and
 Composer system-wide (`php8.3` and `composer` commands), plus the Laravel
 installer for the `vagrant` user. Start a new shell after provisioning to use
