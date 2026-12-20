@@ -1,44 +1,64 @@
 # developer-local
-A local development environment
 
-`Vagrantfile.local.example` is loaded first to provide defaults. Configure
-local settings in `Vagrantfile.local`; when present, it is loaded afterward
-and can override those defaults, including `VM_MEMORY`, `VM_CPUS`, and
-`RDP_PORT`. Uncomment and customize `VM_DIR` in `Vagrantfile.local.example`
-to choose a VirtualBox machine folder. Both files are loaded as Ruby code, so
-only use trusted content.
-`Vagrantfile.local` is ignored by Git and is also accessible inside the VM
-through `/vagrant`. Ruby may warn when a local setting redefines a constant
-from the example.
+A local Ubuntu 24.04 desktop development VM, managed with Vagrant and VirtualBox
+and accessed over RDP (xrdp).
 
-Set `ALLOW_REMOTE = true` in `Vagrantfile.local` to expose RDP on all host
-interfaces. The default, `false`, allows connections only from the host via
-`127.0.0.1`. Run `vagrant reload` after changing it. Change the default
-`vagrant` password before allowing remote connections.
+## Usage
+
+```sh
+vagrant up       # first run installs the desktop; takes a while
+vagrant reload   # reboot once after the first provision
+```
+
+Connect with an RDP client to `127.0.0.1:3389` (user `vagrant`, password
+`vagrant`). Change the default password, especially before enabling remote
+access. If the port was taken, run `vagrant port` to see the actual one.
+
+## Configuration
+
+`Vagrantfile.local.example` is loaded first and provides the defaults. Put your
+own settings in `Vagrantfile.local`, which is loaded afterward and overrides
+them. It is ignored by Git and is also visible inside the VM through `/vagrant`.
+
+| Setting        | Purpose                                                    |
+| -------------- | ---------------------------------------------------------- |
+| `VM_MEMORY`    | VM memory in MB                                            |
+| `VM_CPUS`      | Number of CPUs                                             |
+| `RDP_PORT`     | Host RDP port (auto-corrects if taken)                     |
+| `ALLOW_REMOTE` | `true` exposes RDP on all host interfaces; default `false` |
+| `VM_DIR`       | VirtualBox machine folder (uncomment in the example file)  |
+
+Notes:
+
+- Both files are loaded as Ruby code, so only use trusted content.
+- Ruby may warn when a local setting redefines a constant from the example.
+- Run `vagrant reload` after changing `ALLOW_REMOTE`.
+- `VM_DIR` only applies when the VM is first created.
+
+## Display and clipboard
 
 Provisioning replaces Bento's headless VirtualBox Guest Additions with Ubuntu's
-guest utilities and X11 integration. The VirtualBox shared clipboard is set to
-bidirectional for the VM console; run `vagrant reload` after provisioning so
-the updated guest components and desktop start. Clipboard sharing in an RDP
-session uses RDP clipboard redirection instead, which must be enabled in the
-RDP client.
+guest utilities and X11 integration. Run `vagrant reload` after provisioning so
+the updated guest components and desktop start.
 
-Multiple monitors: the VM is configured with up to 4 virtual monitors for the
-VirtualBox window (View > Virtual Screen N, or enable multi-monitor in the
-guest's display settings). For RDP, enable multi-monitor in your client, e.g.
-`mstsc /multimon`, `xfreerdp /multimon /monitors:0,1`, or "Use all my monitors"
-in Windows App/Remmina. Run `vagrant reload` to apply.
+- **Clipboard:** the VirtualBox shared clipboard is bidirectional for the VM
+  console. In an RDP session, clipboard sharing uses RDP clipboard redirection,
+  which must be enabled in the RDP client.
+- **Multiple monitors:** the VM supports up to 4 virtual monitors. In the
+  VirtualBox window, use View > Virtual Screen N or the guest's display
+  settings. For RDP, enable multi-monitor in your client, e.g. `mstsc /multimon`,
+  `xfreerdp /multimon /monitors:0,1`, or "Use all my monitors" in Windows
+  App/Remmina. Run `vagrant reload` to apply.
 
-When developer tools are enabled, provisioning installs PHP 8.3 CLI and
-Composer system-wide (`php8.3` and `composer` commands), plus the Laravel
-installer for the `vagrant` user. Start a new shell after provisioning to use
-the `laravel` command.
+## Installed developer tools
 
-Provisioning also installs `n` and uses it to install the latest Node.js LTS
-system-wide under `/usr/local`. Run `sudo n lts` to update it later, or
-reprovision to select the latest LTS again.
+- PHP 8.3 CLI and Composer system-wide (`php8.3`, `composer`), plus the Laravel
+  installer for the `vagrant` user. Start a new shell to use `laravel`.
+- `n` with the latest Node.js LTS system-wide under `/usr/local`. Run
+  `sudo n lts` to update, or reprovision to select the latest LTS again.
 
-To run custom setup after the built-in provisioners, edit `after_install.sh`
-next to the Vagrantfile. Vagrant runs it as root inside the VM whenever
-provisioning runs (including `vagrant provision`). Only use trusted commands,
-and keep secrets out of the shared project folder.
+## Custom setup
+
+Edit `after_install.sh` next to the Vagrantfile. Vagrant runs it as root inside
+the VM whenever provisioning runs (including `vagrant provision`). Only use
+trusted commands, and keep secrets out of the shared project folder.
